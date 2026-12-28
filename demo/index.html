@@ -93,10 +93,10 @@ h1{font-size:24px;line-height:1.35;margin:0 0 6px;font-weight:800}
 .mstep{display:none}
 label{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin:18px 0 6px}
 label span{color:var(--red)}
-.bad input,.bad textarea,.bad select,input.bad,textarea.bad{border-color:var(--red)!important;background:#FFFBFA}
+.bad input,.bad textarea,.bad select,input.bad,textarea.bad,select.bad{border-color:var(--red)!important;background:#FFFBFA}
 .bad .pick button,.pick.bad button{border-color:var(--red)}
 .qsec{font-size:18px;margin:36px 0 2px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:80px}
-.qsec:first-of-type{margin-top:8px;padding-top:0;border-top:0}
+
 .pick{display:flex;flex-wrap:wrap;gap:6px}
 .pick button{padding:9px 14px;border-radius:8px;font-size:14.5px;font-weight:600}
 .pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -244,7 +244,7 @@ body[data-step=home] .wrap{padding-bottom:0}
   .lg{min-height:112px;gap:10px;padding:14px 6px}.lg em{display:block}.lg em+em:before{content:none}
   [data-theme=a] .hero{--lw:136px;padding:28px 16px 0}
   [data-theme=a] .logos{gap:10px;margin-top:24px}
-  [data-theme=a] .lg{flex-basis:calc((100% - 10px)/2)}[data-theme=a] .lg:last-child:nth-child(odd){flex-basis:100%}
+  [data-theme=a] .lg{flex-basis:calc((100% - 10px)/2)}
   .hq,.all{width:100%}
   
   
@@ -273,6 +273,34 @@ dialog.modal-bg{width:100%;height:100%;max-width:none;max-height:none;border:0;m
 @media (max-width:760px){.foot .left:has(.dup){display:none}.mstep{padding-top:0;padding-bottom:0;min-height:44px}.mstep strong{padding:8px 0}.draft{flex-wrap:wrap}.draft b{flex:1 1 100%}.draft button{flex:1}}
 body{word-break:keep-all;overflow-wrap:anywhere}   
 .hero .chips{justify-content:center;margin-top:24px}
+.ph1{display:none}
+@media (max-width:760px){.picked .res{padding-top:20px}.picked .ph1{display:block;margin:0 0 14px}.picked .filt h1,.picked .filt .lead,.picked .seg2,.few .filt{display:none}
+  .picked:not(.few){display:flex;flex-direction:column;padding:20px 16px 0}.picked:not(.few) .res,.picked:not(.few) #list{display:contents}
+  .picked:not(.few) .filt{order:1;margin:0 0 16px;padding:0;background:none;border:0}.picked:not(.few) :is(.hd,.rows,.any,.empty,.site-foot){order:2}}
+
+.lg,.rowi{transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}.lg:active{transform:scale(.97)}.rowi.go{background:var(--acc-bg)}
+.blogo>*,.intro .logo>*{view-transition-name:logo}
+#fake{view-transition-name:band}.top{view-transition-name:top}::view-transition-group(band),::view-transition-group(top){z-index:2}
+::view-transition-group(logo){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:1}
+::view-transition-old(logo),::view-transition-new(logo){height:100%;width:100%;object-fit:contain;object-position:left}
+::view-transition-old(root){animation:gone .18s ease-in both}::view-transition-new(root){animation:come .42s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gone{to{opacity:0}}@keyframes come{from{opacity:0;transform:translateY(20px)}}
+.in .rowi{animation:come .45s cubic-bezier(.2,.8,.2,1) both}
+.in .rowi:nth-child(1){animation-delay:0.17s}.in .rowi:nth-child(2){animation-delay:0.22s}.in .rowi:nth-child(3){animation-delay:0.27s}.in .rowi:nth-child(4){animation-delay:0.32s}.in .rowi:nth-child(5){animation-delay:0.37s}.in .rowi:nth-child(6){animation-delay:0.42s}.in .rowi:nth-child(7){animation-delay:0.47s}.in .rowi:nth-child(n+8){animation-delay:.5s}
+.part:not([hidden]){animation:come .35s cubic-bezier(.2,.8,.2,1) both}.part h1{outline:0}.part .pick{margin-bottom:4px}@media (max-width:760px){.part h1{margin-top:12px}}
+.toc a.now{background:var(--acc-bg);color:var(--ink);font-weight:700}.toc a.now i{border-color:var(--acc);color:var(--acc)}
+.more{margin-top:24px;border:1px solid var(--line);border-radius:min(var(--r),14px);padding:0 16px}.more[open]{padding-bottom:16px}
+.more summary{min-height:52px;padding:12px 0;cursor:pointer}.more summary small{display:block;color:var(--sub);font-size:15px;font-weight:500}
+.part .qsec{font-size:20px;font-weight:800}.part h1+.qsec{margin-top:24px;padding-top:0;border-top:0}
+input:disabled{background:var(--bg);color:var(--sub)}
+.scale{max-width:400px}.scale .pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.scale .pick button{padding:0;min-height:48px;font-size:16px!important}
+.ends{display:flex;justify-content:space-between;color:var(--sub);font-size:14px}
+@media (max-width:760px){.scale{max-width:none}.ends{font-size:15px}
+  body[data-step=step3] .homeb b{display:none}body[data-step=step3] .homeb{min-width:44px;justify-content:center;margin:0 -3px 0 -7px}body[data-step=step3] .top span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:1;min-width:0;margin:0;color:var(--ink);font-size:15px;font-weight:700;line-height:1.3}}
+
+@media (min-width:761px){body[data-step=step3] .foot{padding-left:0;padding-right:0}body[data-step=step3] .foot div{padding:0 max(40px,min(1200px,100%) - 990px) 0 310px}.foot .left:has(.dup){visibility:hidden}}
+@media (min-width:761px) and (max-width:1000px){body[data-step=step3] .foot div{flex-wrap:wrap;justify-content:flex-end}.foot .left:not(:has(.dup)):not(:empty){flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.part:not([hidden]){animation:none}.lg,.rowi{transition:none}.lg:active{transform:none}}
 #fake{position:sticky;top:0;z-index:11;height:36px;font:700 15px/36px Pretendard,'Malgun Gothic',sans-serif;letter-spacing:-.4px;text-align:center;white-space:nowrap;background:#2A2930;color:#fff}
 .top{top:36px}.toc-sticky{top:120px}.qsec,.agree{scroll-margin-top:116px}@media (max-width:760px){.mstep{top:90px}.qsec,.agree{scroll-margin-top:146px}}
 </style>
@@ -315,7 +343,7 @@ function call(body) {
   return fetch(WEBAPP_URL, { method:'POST', headers:{ 'Content-Type':'text/plain' }, body:JSON.stringify(body) }).then(r => r.json());
 }
 
-const F = { 단계:1, 브랜드:null, 시도:'', 구군:'', 매장코드:'', 동의:false, 동의3:false, 언어:[], 특기:[], 인재풀:false,
+const F = { 단계:1, 쪽:0, 브랜드:null, 시도:'', 구군:'', 매장코드:'', 동의:false, 동의3:false, 언어:[], 특기:[], 인재풀:false,
   병역:{ 군별:'', 병과:'', 계급:'', 기간:'', 면제사유:'' }, 사진:null,
   학력표: ['고등학교', '대학교', '대학원'].map(구분 => ({ 구분, 학교명:'', 기간:'', 전공:'', 수학:'' })), 경력표:[{}], 무경력:false };
 
@@ -340,11 +368,16 @@ new MutationObserver(() => document.querySelectorAll('input[type=date]:not([max]
 let leaving = false;
 addEventListener('popstate', e => {
   if (F.완료) return location.reload();
-  const st = e.state || { s:'home' };
-  if (확인닫기) { 확인닫기(); return history.pushState({ s:'step3', 방식:S1.방식, 브랜드:S1.브랜드 }, ''); }
+  const st = e.state || { s:'home' }; 뒤로중 = false;
+  if (확인닫기) { 확인닫기(); return history.pushState({ s:'step3', 방식:S1.방식, 브랜드:S1.브랜드, 쪽:F.쪽 }, ''); }
+  if (st.s === 'step3') {
+    if (curStep !== 'step3') return history.back();
+    if ($('#leave')) $('#leave').remove();
+    keep(); 쪽보기(st.쪽 || 0); const 할일 = 뒤에; 뒤에 = null; if (할일) 할일(); return;
+  }
   if (curStep === 'step3' && $('#동의')) {
 
-    if (!leaving) { keep(); if (hasInput()) { history.pushState({ s:'step3', 방식:S1.방식, 브랜드:S1.브랜드 }, ''); return askLeave(); } }
+    if (!leaving) { keep(); if (hasInput()) { for (let i = 0; i <= F.쪽; i++) history.pushState({ s:'step3', 방식:S1.방식, 브랜드:S1.브랜드, 쪽:i }, ''); return askLeave(); } }
     clearForm();
   }
   leaving = false;
@@ -365,7 +398,7 @@ const 씀 = o => Object.values(o).some(v => v && String(v).trim());
 function hasInput() {
   if (!brand()) return false;
   return !!F.사진 || !!F.사진다시 || Q(brand().이름).some(q => q.k && String(F[q.k] || '').trim()) || F.무경력
-    || F.학력표.some(e => 씀(Object.assign({}, e, { 구분:'' }))) || F.경력표.some(씀) || (F.성별 === '남성' && 씀(F.병역)) || F.언어.length > 0 || F.특기.length > 0 || F.동의 || F.동의3 || F.인재풀;
+    || F.학력표.some(e => 씀(Object.assign({}, e, { 구분:'' }))) || F.경력표.some(씀) || (F.성별 === '남성' && 씀(F.병역)) || F.언어.length > 0 || F.특기.length > 0 || F.동의 || F.동의3 || F.인재풀 || !!F.링크없음 || !!F.최종 || !!F.경력있음;
 }
 
 function askLeave(go, 곳 = '이전으로') {
@@ -377,18 +410,30 @@ function askLeave(go, 곳 = '이전으로') {
   document.body.append(d); d.showModal();
   const close = () => d.remove(); d.onclose = close;
   $('#lvStay').onclick = close; d.onclick = e => { if (e.target === d) close(); };
-  $('#lvGo').onclick = () => { close(); if (go) return go(); leaving = true; history.back(); };
+  $('#lvGo').onclick = () => { close(); if (go) return go(); leaving = true; history.go(-(F.쪽 || 0) - 1); };
   $('#lvStay').focus();
 }
 
-addEventListener('beforeunload', e => { if (curStep === 'step3' && !F.완료 && $('#동의')) { keep(); if (hasInput()) { e.preventDefault(); e.returnValue = ''; } } });
+addEventListener('beforeunload', e => { if (curStep === 'step3' && !F.완료 && $('#동의')) { keep(); if (hasInput()) { saveDraft(); e.preventDefault(); e.returnValue = ''; } } });
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (확인닫기) 확인닫기(); else if ($('#leave')) $('#leave').remove(); else if ($('#pbox')) $('#phone').onclick(); });
-function steps() { document.querySelectorAll('#steps i').forEach((el, i) => el.classList.toggle('on', i < F.단계)); }
+function steps(n = 3, on = F.단계) { $('#steps').innerHTML = Array.from({ length:n }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join(''); }
 function foot(next, label, back) {
   $('#fleft').innerHTML = ''; $('#foot').hidden = !next; $('#next').textContent = label || '다음'; $('#next').onclick = next; $('#next').disabled = false;
   $('#back').hidden = !back; $('#back').onclick = () => curStep !== 'step1' ? history.back() : back();
 }
+const 매장말 = b => b.매장.length ? '매장을 골라 주세요' : '매장은 담당자가 안내';
 const brand = () => BRANDS.find(b => b.이름 === F.브랜드);
+
+
+let 넘기는중 = false;
+function 부드럽게(그리기, 로고) {
+  if (넘기는중) return;
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return 그리기();
+  if (로고) 로고.style.viewTransitionName = 'logo';
+  넘기는중 = true;
+  const t = document.startViewTransition(() => { 넘기는중 = false; 그리기(); const h = $('.home,.intro,.form'); if (h) { h.classList.add('in'); setTimeout(() => h.classList.remove('in'), 1000); } });
+  t.ready.catch(() => {});
+}
 
 
 const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>';
@@ -407,23 +452,23 @@ function 오늘브랜드() {
 function step0() {
   mark('home'); F.단계 = 1; $('#steps').hidden = true; $('#topr').textContent = ''; foot(null); window.scrollTo(0, 0);
   $('#view').innerHTML = `${DRAFT ? `<div class="land-draft">${draftBanner()}</div>` : ''}
-    <section class="hero${많음() ? ' many' : ''}"><div class="copy"><h1>좋아하는 브랜드에서<br>일해보세요</h1>
+    <section class="hero${많음() ? ' many' : ''}"><div class="copy"><h1>좋아하는 브랜드<br>매장에서 일해보세요</h1>
         <p>브랜드나 지역으로 매장을 고르면 <br>바로 온라인 지원서로 이어져요.</p>
         ${많음() ? '<form class="hq" id="hq" role="search"><input type="search" id="hqi" enterkeyhint="search" aria-label="매장, 브랜드, 지역으로 찾기" placeholder="매장 · 브랜드 · 지역으로 찾기"><button class="pri">찾기</button></form>' : ''}
         ${많음() ? '<button class="cta" id="cta">지역으로 매장 찾기</button>' : ''}</div>
       ${많음() && 업종들().length > 1 ? `<div class="chips" role="group" aria-label="분야로 브랜드 찾기">${업종들().map(c => `<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
-      <div class="logos" role="group" aria-label="함께 일할 브랜드">${오늘브랜드().map(b => `<button class="lg" data-b="${esc(b.이름)}" aria-label="${esc(b.이름)}${b.구분 ? ' ' + esc(b.구분) : ''}">${mark2(b.이름)}${b.로고 || b.구분 ? `<span>${b.로고 ? `<em>${esc(b.이름)}</em>` : ''}${b.구분 ? `<em>${esc(b.구분)}</em>` : ''}</span>` : ''}</button>`).join('')}</div>${!많음() ? '<button class="pri cta" id="cta">매장 찾기</button>' : `<button class="all" id="all">전체 ${BRANDS.length}개 브랜드 보기</button><p class="turn">첫 화면 브랜드는 매일 돌아가며 보여 드려요.</p>`}</section>
+      <div class="logos" role="group" aria-label="함께 일할 브랜드">${오늘브랜드().map(b => `<button class="lg" data-b="${esc(b.이름)}" aria-label="${esc(b.이름)}${b.구분 ? ' ' + esc(b.구분) : ''}">${mark2(b.이름)}${b.로고 || b.구분 ? `<span>${b.로고 ? `<em>${esc(b.이름)}</em>` : ''}${b.구분 ? `<em>${esc(b.구분)}</em>` : ''}</span>` : ''}</button>`).join('')}</div>${!많음() ? '<button class="cta" id="cta">지역으로 매장 찾기</button>' : `<button class="all" id="all">전체 ${BRANDS.length}개 브랜드 보기</button><p class="turn">첫 화면 브랜드는 매일 돌아가며 보여 드려요.</p>`}</section>
     <section class="how"><h2>지원은 이렇게 진행돼요</h2><ol>
       <li><b>매장 고르기</b><p>브랜드나 지역으로 일하고 싶은 매장을 골라요.</p></li>
       <li><b>지원서 쓰기</b><p>빨간 별(*)이 있는 칸은 꼭 써 주세요.</p></li>
       <li><b>담당자 연락</b><p>담당자가 확인한 뒤 입력하신 번호로 연락드려요.</p></li></ol></section>
     <section class="about"><h2>아리오씨오에스는 이런 회사예요</h2><p>리테일 매장 판매 인력 전문 회사예요. 여러 브랜드의 매장에서 함께 일할 분을 찾고 있어요.</p></section>
     <div class="site-foot">통합 입사지원 포털 사이트<br>제출하신 정보는 채용 진행 목적으로만 사용됩니다.</div>`;
-  const go = (b, 더) => { Object.assign(S1, { 방식:'지역', 찾기:'', 시도:'', 구군:'', 업종:'전체', 채용중:false, 브랜드:b, y:0 }, 더); step1(); window.scrollTo(0, 0); };
-  $('#cta').onclick = () => go('');
+  const go = (b, 더) => { Object.assign(S1, { 방식:'지역', 찾기:'', 시도:'', 구군:'', 업종:'전체', 채용중:false, 브랜드:b, y:0 }, 더); step1(); window.scrollTo(0, 0); }, 넘김 = (...a) => 부드럽게(() => go(...a));
+  $('#cta').onclick = () => 넘김('');
   if (많음()) { $('#all').onclick = () => go('', { 방식:'브랜드' }); $('#hq').onsubmit = e => { e.preventDefault(); go('', { 찾기:$('#hqi').value.trim() }); }; }
   $('#view').querySelectorAll('.hero .chips button').forEach(el => el.onclick = () => go('', { 방식:'브랜드', 업종:el.dataset.c }));
-  $('#view').querySelectorAll('.lg').forEach(el => el.onclick = () => go(el.dataset.b));
+  $('#view').querySelectorAll('.lg').forEach(el => el.onclick = () => 부드럽게(() => go(el.dataset.b), el.firstElementChild));
 }
 $('#homeb').onclick = () => {
   if (!BRANDS.length) return;
@@ -436,7 +481,8 @@ function step1() {
   if (BRANDS.length === 1 && S1.방식 === '지역') S1.브랜드 = BRANDS[0].이름;
   mark('step1');
   F.단계 = 1; steps(); $('#steps').hidden = true; $('#topr').textContent = '매장에서 함께 일할 동료를 찾아요';
-  $('#view').innerHTML = `<div class="home"><aside class="filt">
+  const 고른 = S1.방식 === '지역' && BRANDS.find(b => b.이름 === S1.브랜드);
+  $('#view').innerHTML = `<div class="home${고른 ? ' picked' + (고른.매장.length <= 8 && !S1.시도 && !S1.찾기 && !S1.채용중 ? ' few' : '') : ''}"><aside class="filt">
       <h1>어디서 일하고 <br>싶으세요?</h1><p class="lead">${S1.방식 === '지역' ? '매장을 고르면 바로 지원서로 가요.' : '브랜드를 고르면 소개와 매장을 볼 수 있어요.'}</p>
       <div class="seg2"><button data-m="지역" aria-pressed="${S1.방식 === '지역'}" class="${S1.방식 === '지역' ? 'on' : ''}">지역으로</button><button data-m="브랜드" aria-pressed="${S1.방식 === '브랜드'}" class="${S1.방식 === '브랜드' ? 'on' : ''}">브랜드로</button></div>
       <input id="q" type="search" enterkeyhint="search" aria-label="매장, 브랜드, 지역으로 찾기" placeholder="매장 · 브랜드 · 지역으로 찾기" value="${esc(S1.찾기)}">
@@ -449,6 +495,7 @@ function step1() {
   drawList(); foot(null);
 }
 function drawList() {
+  $('.home').classList.remove('in');
   조건저장();
   const q = S1.찾기.trim().toLowerCase(), has = t => !q || String(t).toLowerCase().replace(/\s/g, '').indexOf(q.replace(/\s/g, '')) >= 0, 맞음 = m => has(m.매장) || has((m.시도 || '') + (m.구군 || ''));
   const row = (d, attrs, 이름, hot, 아래, 칸) => `<button class="rowi" ${attrs}>${avatar(d)}<div>${esc(이름)}${hot ? ' <span class="tag">채용 중</span>' : ''}<small>${아래}</small></div><span class="cell">${칸 || ''}</span><span class="chev">›</span></button>`;
@@ -461,7 +508,7 @@ function drawList() {
       + (l.length ? `<div class="rows">${l.map(b => { const 지역 = [...new Set(b.매장.map(m => m.시도).filter(Boolean))];
           return row(b.이름, `data-b="${esc(b.이름)}"`, b.이름, b.채용중, `${b.구분 ? esc(b.구분) + ' · ' : ''}매장 ${b.매장.length}곳${(n => n ? ` · 채용 중 ${n}곳` : '')(b.매장.filter(m => m.채용중).length)}`, esc(지역.slice(0, 3).join(' · ')) + (지역.length > 3 ? ' 외' : '')); }).join('')}</div>`
         : '<div class="empty">찾는 브랜드가 없어요</div>');
-    $('#list').querySelectorAll('.rowi').forEach(b => b.onclick = () => { S1.y = scrollY; pickBrand(b.dataset.b); });
+    $('#list').querySelectorAll('.rowi').forEach(b => b.onclick = () => { S1.y = scrollY; 부드럽게(() => pickBrand(b.dataset.b), b.querySelector('.av').firstElementChild); });
     return;
   }
 
@@ -475,16 +522,16 @@ function drawList() {
   $('#r2').onchange = e => { S1.구군 = e.target.value; drawList(); $('#r2').focus(); };
   const l = 전체.filter(m => (!S1.시도 || m.시도 === S1.시도) && (!S1.구군 || m.구군 === S1.구군) && (맞음(m) || has(m.브랜드)) && (!S1.채용중 || m.채용중))
     .sort((a, b) => (b.채용중 ? 1 : 0) - (a.채용중 ? 1 : 0) || a.매장.localeCompare(b.매장, 'ko'));
-  $('#list').innerHTML = (고른 ? `<div class="bhead"><div class="blogo">${mark2(고른.이름)}</div><button id="bi">브랜드 소개</button>${BRANDS.length > 1 ? '<button id="bx">모든 매장 보기</button>' : ''}</div>` : '')
+  $('#list').innerHTML = (고른 ? `<div class="bhead"><div class="blogo">${mark2(고른.이름)}</div><button id="bi">브랜드 소개</button>${BRANDS.length > 1 ? '<button id="bx">모든 매장 보기</button>' : ''}</div>${고른.매장.length ? '<h1 class="ph1">어느 매장에서 일하고 싶으세요?</h1>' : ''}` : '')
     + `<div class="hd" role="status"><b>${esc([S1.시도, S1.구군].filter(Boolean).join(' ') || '전체 지역')}</b><span>매장 ${l.length}곳 · 채용 중 ${l.filter(m => m.채용중).length}곳</span></div>`
-    + (고른 ? `<button class="any" id="any">매장은 상관없어요<small>${S1.시도 ? esc([S1.시도, S1.구군].filter(Boolean).join(' ')) + ' 안에서' : '이 브랜드에 지원하면'} 담당자가 매장을 안내해 드려요</small></button>` : '')
+    + (고른 && !고른.매장.length ? `<button class="any" id="any">이 브랜드에 지원하기<small>담당자가 매장을 안내해 드려요</small></button>` : '')
     + (l.length ? `<div class="rows${고른 ? ' one' : ''}">${l.map(m => row(m.브랜드, `data-b="${esc(m.브랜드)}" data-c="${esc(m.매장코드)}"`, m.매장, m.채용중, `<span class="bn">${m.매장 === m.브랜드 ? '' : esc(m.브랜드)}</span><span class="rg">${esc([m.시도, m.구군].filter(Boolean).join(' '))}</span>`, esc([m.시도, m.구군].filter(Boolean).join(' ')))).join('')}</div>`
-      : '<div class="empty">조건에 맞는 매장이 없어요</div>');
-  $('#list').querySelectorAll('.rowi').forEach(b => b.onclick = () => { F.브랜드 = b.dataset.b; F.매장코드 = b.dataset.c; F.시도 = ''; F.구군 = ''; F.바로 = true; S1.y = scrollY; step3(); });
+      : 고른 && !고른.매장.length ? '' : '<div class="empty">조건에 맞는 매장이 없어요</div>');
+  $('#list').querySelectorAll('.rowi').forEach(b => b.onclick = () => { F.브랜드 = b.dataset.b; F.매장코드 = b.dataset.c; F.시도 = ''; F.구군 = ''; F.바로 = true; S1.y = scrollY; b.classList.add('go'); 부드럽게(step3); });
   if (고른) {
-    $('#bi').onclick = () => { S1.y = scrollY; pickBrand(고른.이름); };
+    $('#bi').onclick = () => { S1.y = scrollY; 부드럽게(() => pickBrand(고른.이름)); };
     if ($('#bx')) $('#bx').onclick = () => { S1.브랜드 = ''; step1(); window.scrollTo(0, 0); };
-    if ($('#any')) $('#any').onclick = () => { Object.assign(F, { 브랜드:고른.이름, 매장코드:'', 시도:S1.시도, 구군:S1.구군, 바로:true }); S1.y = scrollY; step3(); };
+    if ($('#any')) $('#any').onclick = () => { Object.assign(F, { 브랜드:고른.이름, 매장코드:'', 시도:S1.시도, 구군:S1.구군, 바로:true }); S1.y = scrollY; 부드럽게(step3); };
   }
 }
 function pickBrand(name) { if (F.브랜드 !== name) Object.assign(F, { 시도:'', 구군:'', 매장코드:'' }); F.브랜드 = name; F.바로 = false; stepIntro(); }
@@ -504,7 +551,7 @@ function stepIntro() {
     ${sec('브랜드 소개', b.소개, '지원하시면 담당자가 자세히 안내해 드려요.')}
     ${sec('근무 형태', b.근무형태, '매장마다 달라요. 지원 후 안내해 드려요.')}
     ${sec('이런 분이면 좋아요', b.우대사항, '처음이어도 괜찮아요. 누구나 지원할 수 있어요.')}`;
-  foot(step2, '이 브랜드에 지원하기', step1);
+  foot(() => 부드럽게(b.매장.length ? step2 : step3), '이 브랜드에 지원하기', step1);
 }
 
 
@@ -519,18 +566,22 @@ function step2() {
       <select id="sido" aria-label="시 · 도"><option value="">시 · 도 전체</option>${시도들.map(s => `<option ${s === F.시도 ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
       <select id="gugun" aria-label="시 · 군 · 구"><option value="">시 · 군 · 구 전체</option>${구군들.map(s => `<option ${s === F.구군 ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
     </div>
-    <button class="store ${F.매장코드 === '' ? 'on' : ''}" aria-pressed="${F.매장코드 === ''}" data-c=""><span class="dot"></span><div>매장은 상관없어요<small>담당자가 가까운 매장을 안내해 드려요</small></div></button>
     ${매장들.map(m => `<button class="store ${F.매장코드 === String(m.매장코드) ? 'on' : ''}" aria-pressed="${F.매장코드 === String(m.매장코드)}" data-c="${esc(m.매장코드)}"><span class="dot"></span><div>${esc(m.매장)}${m.채용중 ? ' <span class="tag">채용 중</span>' : ''}<small>${esc([m.시도, m.구군].filter(Boolean).join(' ') || '지역 정보 없음')}</small></div></button>`).join('')}`;
   $('#sido').onchange = e => { F.시도 = e.target.value; F.구군 = ''; F.매장코드 = ''; step2(); $('#sido').focus(); };
   $('#gugun').onchange = e => { F.구군 = e.target.value; F.매장코드 = ''; step2(); $('#gugun').focus(); };
   document.querySelectorAll('.store').forEach(el => el.onclick = () => { F.매장코드 = el.dataset.c;
-    document.querySelectorAll('.store').forEach(x => { x.classList.toggle('on', x === el); x.setAttribute('aria-pressed', x === el); }); });
-  foot(step3, '다음', stepIntro);
+    document.querySelectorAll('.store').forEach(x => { x.classList.toggle('on', x === el); x.setAttribute('aria-pressed', x === el); }); $('#fleft').innerHTML = ''; });
+  foot(() => { if (b.매장.length && !F.매장코드) { $('#fleft').innerHTML = '<b role="alert">매장을 골라 주세요.</b>'; if ($('.store')) $('.store').focus(); return; } 부드럽게(step3); }, '다음', stepIntro);
 }
 
 
 const QALL = b => [
-  { sec:'지원자 기본 정보' },
+  { sec:'지원 분야 및 근무 형태', 쪽:0 },
+  { k:'근무형태', t:'근무 형태', req:1, pick:FORM.근무형태 },
+  { k:'근무기간', t:'근무 가능 기간', req:1, pick:FORM.근무기간 },
+  { k:'면접가능일', t:'면접 가능 일자', req:1, type:'date' },
+  { k:'근무시작일', t:'근무 시작 가능 일자', req:1, type:'date' },
+  { sec:'지원자 기본 정보', 쪽:1 },
   { k:'한줄소개', t:'한 줄 소개', ph:'예: 인근 거주 · 영어 가능 · 유사 업무 경력 있음', max:100 },
   { k:'이름', t:'성명', req:1, max:20, ac:'name' },
   { k:'생년월일', t:'생년월일', req:1, type:'date', ac:'bday' },
@@ -539,25 +590,21 @@ const QALL = b => [
   { k:'거주지', t:'현재 거주지 (시/구/동)', req:1, ph:'예: 서울시 용산구 이태원동', max:50 },
   { k:'성별', t:'성별', pick:FORM.성별 },
   { mil:1, mod:'병역' },
-  { sec:'지원 분야 및 근무 형태' },
-  { k:'근무형태', t:'근무 형태', req:1, pick:FORM.근무형태 },
-  { k:'근무기간', t:'근무 가능 기간', req:1, pick:FORM.근무기간 },
-  { k:'면접가능일', t:'면접 가능 일자', req:1, type:'date' },
-  { k:'근무시작일', t:'근무 시작 가능 일자', req:1, type:'date' },
-  { sec:'최종 학력 및 경력 사항' },
+  { sec:'최종 학력 및 경력 사항', 쪽:2 },
   { edu:1, mod:'학력', req:1 },
   { car:1, mod:'경력', req:1 },
   { k:'이전직장', t:'이전 직장 경험을 간략히 설명해 주세요 (가장 최근 2개 이내)', area:1, max:1000 },
-  { sec:'자기소개 및 역량' },
-  { k:'자기소개', t:'자기소개 및 역량', area:1, max:1500, ph:'근무 가능한 요일 · 시간도 적어 주시면 좋아요' },
+  { sec:'지원 동기와 강점', 쪽:3, 제목:1 },
   { k:'지원동기', t:`${b}에 지원하게 된 동기는 무엇인가요?`, req:1, area:1, max:1500 },
   { k:'강점', t:'본인의 강점과 멤버로서 기여할 수 있는 부분 (판매, 고객 서비스, 팀워크 등)', req:1, area:1, max:1000 },
-  { k:'서비스역량', t:'고객 서비스 역량 (1점 매우 미흡 ~ 5점 매우 우수)', req:1, pick:FORM.점수 },
-  { k:'브랜드이해도', t:`${b} 브랜드에 대한 이해도 (1~5)`, pick:FORM.점수 },
+  { k:'자기소개', t:'자기소개 및 역량', req:1, area:1, max:1500, ph:'근무 가능한 요일 · 시간도 적어 주시면 좋아요' },
+  { sec:'역량', 쪽:3, 제목:1 },
+  { k:'서비스역량', t:'고객 서비스 역량', req:1, pick:FORM.점수, 끝말:['매우 미흡', '매우 우수'] },
+  { k:'브랜드이해도', t:`${b} 브랜드에 대한 이해도`, pick:FORM.점수, 끝말:['매우 낮음', '매우 높음'] },
   { talent:1, mod:'어학특기' },
-  { sec:'포트폴리오' },
-  { k:'포트폴리오', t:'포트폴리오 (SNS 링크)', type:'url', ph:'https://', max:300 },
-  { photo:1, mod:'사진' },
+  { sec:'포트폴리오와 사진', 쪽:3, 제목:1 },
+  { k:'포트폴리오', t:'포트폴리오 (SNS 링크)', req:1, type:'url', ph:'https://', max:300 },
+  { photo:1, mod:'사진', req:1 },
 ];
 
 const FIXED = ['이름', '생년월일', '연락처'];
@@ -566,45 +613,81 @@ function Q(b) {
   let l = QALL(b).filter(q => q.sec || FIXED.indexOf(key(q)) >= 0 || 끔.indexOf(key(q)) < 0)
     .map(q => !q.sec && FIXED.indexOf(key(q)) < 0 && 필수[key(q)] != null ? Object.assign({}, q, { req:필수[key(q)] }) : q);
   const 추가 = (c.추가 || []).map(x => ({ k:'추가_' + x.id, id:x.id, t:x.t, req:x.필수, area: x.형식 === '긴글' ? 1 : 0, max:1000, pick: x.형식 === '선택' ? x.보기 : null }));
-  if (추가.length) l = l.concat([{ sec:'브랜드 추가 질문' }], 추가);
-  let n = 0;
-  return l.filter((q, i) => !q.sec || (l[i + 1] && !l[i + 1].sec)).map(q => q.sec ? { sec: ++n + '. ' + q.sec } : q);
+  if (추가.length) l = l.concat([{ sec:'브랜드 추가 질문', 쪽:3, 제목:1 }], 추가);
+  let 쪽 = 0;
+  return l.filter((q, i) => !q.sec || (l[i + 1] && !l[i + 1].sec)).map(q => { if (q.sec) 쪽 = q.쪽; return Object.assign({}, q, { 쪽 }); })
+    .map((q, i, l) => { if (!q.제목) return q; const 끝 = l.findIndex((x, k) => k > i && x.sec); const 보임 = l.slice(i + 1, 끝 < 0 ? l.length : 끝).filter(x => !접음(x));
+      return Object.assign(q, { 제목: 보임.length > 0 }, q.sec === '포트폴리오와 사진' && 보임.length === 1 ? { sec: 보임[0].photo ? '사진' : '포트폴리오' } : {}); });
+}
+
+const 단계들 = [['근무 조건', '어떻게 일하고 싶으세요?'], ['기본 정보', '어떤 분인지 알려 주세요'], ['학력 · 경력', '학력과 일한 경험을 알려 주세요'], ['소개 · 동의', '마지막이에요. 조금만 더 써 주세요']];
+const 쪽목록 = () => { const qs = Q(brand().이름); return [0, 1, 2, 3].filter(p => p === 3 || qs.some(q => q.쪽 === p)); };
+const 접음 = q => !q.req && (q.photo || q.k === '한줄소개' || q.k === '이전직장' || q.k === '자기소개' || q.k === '포트폴리오');
+const 접음이름 = { 한줄소개:'한 줄 소개', 이전직장:'이전 직장 이야기', 자기소개:'자기소개', 포트폴리오:'포트폴리오 링크' };
+let 뒤로중 = false, 뒤에 = null;
+function 쪽가기(i, 할일) {
+  if (뒤로중) return;
+  if (i < F.쪽) { 뒤로중 = true; 뒤에 = 할일; return history.go(i - F.쪽); }
+  while (F.쪽 < i) history.pushState(Object.assign({}, history.state, { 쪽: ++F.쪽 }), '');
+  쪽보기(i); if (할일) 할일();
+}
+function 쪽보기(i) {
+  const n = 쪽목록().length; F.쪽 = i = Math.max(0, Math.min(i, n - 1));
+  document.querySelectorAll('.part').forEach((x, k) => x.hidden = k !== i);
+  $('#err').textContent = ''; steps(n, i + 1);
+  foot(i === n - 1 ? submit : () => { if (검사(i)) 쪽가기(i + 1); }, i === n - 1 ? '지원하기' : '다음', () => {});
+  window.scrollTo(0, 0); document.querySelectorAll('.part h1')[i].focus({ preventScroll:true }); progress();
+}
+const 쪽번호 = el => +el.closest('.part').dataset.i;
+
+function 검사(i) {
+  keep();
+  if ($('#포트폴리오') && /^[^\s:]+\.[^\s]+$/.test(String(F.포트폴리오 || '').trim())) F.포트폴리오 = $('#포트폴리오').value = 'https://' + F.포트폴리오.trim();
+  const x = need().filter(x => x.빔).concat(형식()).find(x => i == null || 쪽번호($(x.칸)) === i);
+  if (x) err(x.말, $(x.칸)); return !x;
+}
+function 형식() {
+  const 오늘 = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), 값 = k => String(F[k] || '').trim(), l = [], 틀림 = (x, 말, 칸) => { if (x) l.push({ 말, 칸 }); };
+  틀림(!/^(010\d{8}|01[16-9]\d{7,8})$/.test(값('연락처').replace(/\D/g, '')), '휴대폰 번호의 자릿수를 확인해 주세요. 010 번호는 11자리예요.', '#연락처');
+  틀림(값('이메일') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(값('이메일')), '이메일 주소를 확인해 주세요. 예: name@naver.com', '#이메일');
+  틀림(F.생년월일 > 오늘, '생년월일을 확인해 주세요. 오늘보다 뒤의 날짜예요.', '#생년월일');
+  for (const k of ['면접가능일', '근무시작일']) 틀림($('#' + k) && F[k] && String(F[k]) < 오늘, '지난 날짜예요. 오늘 이후로 골라 주세요.', '#' + k);
+  if (!F.무경력) F.경력표.forEach((c, i) => { const 시 = $('#경_시작' + i), 끝 = $('#경_끝' + i); if (!시) return;
+    틀림(끝.value && !시.value, '근무를 시작한 달도 골라 주세요.', '#경_시작' + i); 틀림(시.value && 끝.value && 끝.value < 시.value, '근무 기간의 끝이 시작보다 빨라요.', '#경_끝' + i); });
+  틀림($('#포트폴리오') && 값('포트폴리오') && !/^https?:\/\/[^\s\/]+\.\S+$/.test(값('포트폴리오')), '링크 주소를 확인해 주세요. 예: instagram.com/아이디', '#포트폴리오');
+  return l;
 }
 function step3() {
-  mark('step3');
-  F.단계 = 3; $('#steps').hidden = false; steps(); window.scrollTo(0, 0);
+  const 새로 = curStep !== 'step3'; mark('step3');
+  F.단계 = 3; $('#steps').hidden = false;
   const b = brand(), m = b.매장.find(x => String(x.매장코드) === F.매장코드);
   const 지역 = m ? [m.시도, m.구군].filter(Boolean).join(' ') : [F.시도, F.구군].filter(Boolean).join(' ');
   const lab = q => `<label${q.k && !q.pick ? ` for="${esc(q.k)}"` : ''}>${esc(q.t)}${q.req ? ' <span>*</span>' : ''}</label>`;
   const pk = (id, list, on, 이름) => `<div class="pick" role="group" aria-label="${esc(이름 || id)}" id="p${id}">${list.map(x => `<button type="button" class="${on(x) ? 'on' : ''}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
-  const field = (q, i) => q.sec ? `<h2 class="qsec" id="qs${i}">${q.sec}</h2>`
+  const field = (q, i, 안) => q.sec ? (q.제목 ? `<h2 class="qsec">${esc(q.sec)}</h2>` : '')
     : q.mil ? `<div id="w병역" ${F.성별 === '남성' ? '' : 'hidden'}><label>병역</label>${pk('군별', FORM.군별, x => F.병역.군별 === x)}
         ${[['병과', '병과 (선택)'], ['계급', '계급 (선택)'], ['기간', '복무 기간 (예: 2019.01 ~ 2020.07)'], ['면제사유', '면제 사유 (면제인 경우)']].map(([k, ph]) =>
           `<input id="병역_${k}" maxlength="40" placeholder="${ph}" value="${esc(F.병역[k])}" style="margin-top:8px">`).join('')}</div>`
     : q.talent ? (ITEMS.언어.length ? `<label>어학 능력 (고객응대 · 소통 가능한 수준만)</label>${pk('언어', ITEMS.언어, x => F.언어.indexOf(x) >= 0)}` : '')
                + (ITEMS.특기.length ? `<label>해당하는 것을 모두 골라 주세요</label>${pk('특기', ITEMS.특기, x => F.특기.indexOf(x) >= 0)}` : '')
-    : q.edu ? `<label>학력 사항${q.req ? ' <span>*</span>' : ''}</label><div class="lead" style="font-size:13px;margin:0 0 4px">최종 학력까지 적어 주세요</div>` + F.학력표.map((e, i) => `<div class="trow"><b>${e.구분}</b>
+    : q.edu ? `<label>최종 학력${q.req ? ' <span>*</span>' : ''}</label>${pk('최종', F.학력표.map(e => e.구분), x => F.최종 === x, '최종 학력')}` + F.학력표.map((e, i) => `<div class="trow edu"><b>${e.구분}</b>
         <input id="학_학교명${i}" maxlength="100" placeholder="학교명" value="${esc(e.학교명)}">
         <input id="학_기간${i}" maxlength="40" placeholder="재학 기간 (예: 2015.03 ~ 2018.02)" value="${esc(e.기간)}">
         ${i ? `<input id="학_전공${i}" maxlength="100" placeholder="전공 (예: 경영학과)" value="${esc(e.전공)}">` : ''}
         <select id="학_수학${i}" style="margin-top:8px">${['', ...FORM.수학].map(x => `<option value="${x}" ${x === e.수학 ? 'selected' : ''}>${x || '졸업 여부'}</option>`).join('')}</select></div>`).join('')
-    : q.car ? `<label>경력 사항${q.req ? ' <span>*</span>' : ''}</label><div id="w경력">${carHtml()}</div>`
+    : q.car ? `<label>일해 본 적이 있나요?${q.req ? ' <span>*</span>' : ''}</label><div id="w경력">${carHtml()}</div>`
     : q.photo ? `<label for="사진">이력서 사진 (${q.req ? '' : '선택 · '}얼굴 정면 사진)${q.req ? ' <span>*</span>' : ''}</label><input id="사진" type="file" accept="image/jpeg,image/png"><div class="lead" id="사진안내" aria-live="polite" style="font-size:13px;margin:4px 0 0"></div>`
-    : q.pick ? lab(q) + pk(q.k, q.pick, x => F[q.k] === x, q.t)
+    : q.pick ? lab(q) + (q.끝말 ? `<div class="scale">${pk(q.k, q.pick, x => F[q.k] === x, `${q.t}, 1점 ${q.끝말[0]}, 5점 ${q.끝말[1]}`)}<div class="ends" aria-hidden="true"><span>1점 ${q.끝말[0]}</span><span>5점 ${q.끝말[1]}</span></div></div>` : pk(q.k, q.pick, x => F[q.k] === x, q.t))
+    : q.k === '이전직장' && !안 ? `<div id="w이전직장">${field(q, i, 1)}</div>`
     : lab(q) + (q.area ? `<textarea aria-describedby="cnt_${q.k}" id="${q.k}" maxlength="${q.max}" placeholder="${esc(q.ph || '')}">\n${esc(F[q.k])}</textarea><div class="cnt" id="cnt_${q.k}">${String(F[q.k] || '').length} / ${q.max}자</div>`
-      : `<input id="${q.k}" type="${q.type || 'text'}"${q.max ? ` maxlength="${q.max}"` : ''}${q.ac ? ` autocomplete="${q.ac}"` : ''}${q.type === 'tel' ? ' inputmode="numeric"' : ''} ${q.k === '면접가능일' || q.k === '근무시작일' ? ` min="${new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)}"` : q.k === '생년월일' ? ` max="${new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)}"` : ''} placeholder="${esc(q.ph || '')}" value="${esc(F[q.k])}">`);
+      : `<input id="${q.k}" type="${q.type || 'text'}"${q.max ? ` maxlength="${q.max}"` : ''}${q.ac ? ` autocomplete="${q.ac}"` : ''}${q.type === 'tel' ? ' inputmode="numeric"' : ''} ${q.k === '면접가능일' || q.k === '근무시작일' ? ` min="${new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)}"` : q.k === '생년월일' ? ` max="${new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)}"` : ''} placeholder="${esc(q.ph || '')}" value="${esc(F[q.k])}">` + (q.k === '포트폴리오' && q.req ? `<label class="chk"><input type="checkbox" id="링크없음" aria-label="포트폴리오 링크가 없어요" ${F.링크없음 ? 'checked' : ''}>링크가 없어요</label>` : ''));
   $('#topr').textContent = (m ? (m.매장.indexOf(b.이름) === 0 ? '' : b.이름 + ' ') + m.매장 : b.이름) + ' 지원';
-  $('#view').innerHTML = `<div class="mstep" id="mstep"></div><div class="form"><aside class="toc"><div class="toc-sticky">
-      <div class="who">지원하는 곳<b>${esc(m ? m.매장 : b.이름)}</b>${esc(m ? b.이름 + (지역 ? ' · ' + 지역 : '') : '매장 상관없음' + (지역 ? ' · ' + 지역 : ''))}</div>
-      <div id="tocl"></div><div class="left" id="tleft"></div></div></aside><div class="fbody">
-    <h1>지원서</h1><p class="lead">빨간 별(*)만 꼭 써 주세요. 이 창을 닫기 전에는 새로고침해도 쓰던 내용이 남아 있어요.</p>
-    ${b.매장.length > 1 ? `<label for="매장바꿈">지원하는 매장</label><select id="매장바꿈"><option value="">매장은 상관없어요</option>${b.매장.map(x => `<option value="${esc(x.매장코드)}" ${x === m ? 'selected' : ''}>${esc(x.매장)}</option>`).join('')}</select>` : ''}
-    ${Q(b.이름).map((q, i) => field(q, i)).join('')}
-    <div class="hp" aria-hidden="true"><input id="웹사이트" tabindex="-1" autocomplete="off"></div>
-    <div class="agree" id="qagree">
+  const qs = Q(b.이름), 쪽들 = 쪽목록();
+  const 매장칸 = b.매장.length > 1 || b.매장.length && !m ? `<label for="매장바꿈">지원하는 매장 <span>*</span></label><select id="매장바꿈">${m ? '' : '<option value="">매장을 골라 주세요</option>'}${b.매장.map(x => `<option value="${esc(x.매장코드)}" ${x === m ? 'selected' : ''}>${esc(x.매장)}</option>`).join('')}</select>` : '';
+  const 동의칸 = `<h2 class="qsec">개인정보 동의</h2><div class="agree" id="qagree">
       <b>개인정보 수집 · 이용 동의</b>
       <table>
-        <tr><td>수집 항목</td><td>성명, 생년월일, 휴대폰 번호, 이메일, 거주지, 희망 브랜드 · 매장, 근무 조건, 학력 · 경력, 자기소개 · 지원동기, 외국어 · 특기 (선택: 성별, 병역, 포트폴리오, 사진)</td></tr>
+        <tr><td>수집 항목</td><td>성명, 생년월일, 휴대폰 번호, 이메일, 거주지, 희망 브랜드 · 매장, 근무 조건, 학력 · 경력, 자기소개 · 지원동기, 포트폴리오(SNS 링크), 사진 (선택: 성별, 병역, 외국어 · 특기)</td></tr>
         <tr><td>이용 목적</td><td>채용 전형 진행 및 결과 안내 연락</td></tr>
         <tr><td>보관 기간</td><td>${KEEP} (채용되면 인사 관리에 사용)</td></tr>
         <tr><td>안내</td><td>동의하지 않을 수 있으며, 동의하지 않으면 지원할 수 없습니다.</td></tr>
@@ -620,18 +703,31 @@ function step3() {
       <label class="chk"><input type="checkbox" id="동의3" ${F.동의3 ? 'checked' : ''}>제3자 제공에 동의합니다 <span>*</span></label>
     </div>
     <div class="opt"><b>인재풀 등록 (선택)</b><br>이번에 함께하지 못해도, 맞는 자리가 생기면 먼저 연락드릴게요. 위 정보를 ${TALENT_KEEP} 보관하며 언제든 삭제를 요청할 수 있어요.
-      <label class="chk"><input type="checkbox" id="인재풀" ${F.인재풀 ? 'checked' : ''}>인재풀 등록에 동의합니다 (선택)</label></div>
+      <label class="chk"><input type="checkbox" id="인재풀" ${F.인재풀 ? 'checked' : ''}>인재풀 등록에 동의합니다 (선택)</label></div>`;
+  $('#view').innerHTML = `<div class="mstep" id="mstep"></div><div class="form"><aside class="toc"><div class="toc-sticky">
+      <div class="who">지원하는 곳<b>${esc(m ? m.매장 : b.이름)}</b>${esc(m ? b.이름 + (지역 ? ' · ' + 지역 : '') : 매장말(b) + (지역 ? ' · ' + 지역 : ''))}</div>
+      <div id="tocl"></div><div class="left" id="tleft"></div></div></aside><div class="fbody">
+    ${쪽들.map((p, k) => { const l = qs.filter(q => q.쪽 === p), 접 = l.filter(접음), 이름 = 접.map(q => q.photo ? '사진' : 접음이름[q.k]).join(', ');
+      return `<section class="part" data-i="${k}" hidden><h1 tabindex="-1">${단계들[p][1]}</h1>${k ? '' : `<p class="lead">${쪽들.length}단계로 나눠 써요. 빨간 별(*)만 꼭 써 주세요.<br>마지막에 [지원하기]를 눌러야 보내져요.</p>${매장칸}`}
+        ${l.filter(q => !접음(q)).map(q => field(q)).join('')}${접.length ? `<details class="more"${접.some(q => q.photo ? F.사진 || F.사진다시 : F[q.k]) ? ' open' : ''}><summary><b>더 쓰기 (선택)</b><small>${이름}</small></summary>${접.map(q => field(q)).join('')}</details>` : ''}${p === 3 ? 동의칸 : ''}</section>`; }).join('')}
+    <div class="hp" aria-hidden="true"><input id="웹사이트" tabindex="-1" autocomplete="off"></div>
     <div class="err" id="err" role="alert"></div></div></div>`;
-  if ($('#매장바꿈')) $('#매장바꿈').onchange = e => { keep(); Object.assign(F, { 매장코드:e.target.value, 시도:'', 구군:'' }); step3(); $('#매장바꿈').focus(); };
+  if ($('#링크없음')) { const x = $('#포트폴리오'), c = $('#링크없음'); x.disabled = c.checked;
+    c.onchange = () => { if (c.checked) { F.링크전 = x.value; x.value = ''; x.classList.remove('bad'); } else { x.value = F.링크전 || ''; F.링크전 = ''; } x.disabled = c.checked; }; }
+  이전직장칸();
+  document.querySelectorAll('.scale').forEach(x => { const l = x.querySelectorAll('button'), 말 = x.querySelectorAll('.ends span'); l.forEach(y => y.setAttribute('aria-label', y.dataset.v + '점')); [0, 1].forEach(i => l[i * (l.length - 1)].setAttribute('aria-label', 말[i].textContent)); });
+  if ($('#매장바꿈')) $('#매장바꿈').onchange = e => { keep(); Object.assign(F, { 매장코드:e.target.value, 시도:'', 구군:'' }); step3(); ($('#매장바꿈') || $('.fbody input')).focus(); };
 
   const one = (id, get, set, after) => { const box = $('#p' + id); if (box) box.querySelectorAll('button').forEach(x => x.onclick = () => { set(get() === x.dataset.v ? '' : x.dataset.v);
     box.querySelectorAll('button').forEach(y => y.classList.toggle('on', y.dataset.v === get())); if (after) after(); }); };
   Q(b.이름).filter(q => q.pick).forEach(q => one(q.k, () => F[q.k], v => F[q.k] = v, q.k === '성별' ? () => { if ($('#w병역')) $('#w병역').hidden = F.성별 !== '남성'; } : null));
+  const 학카드 = () => document.querySelectorAll('.edu').forEach((x, i) => { const e = F.학력표[i]; x.hidden = F.최종 !== e.구분 && !씀(Object.assign({}, e, { 구분:'' })); });
+  one('최종', () => F.최종 || '', v => F.최종 = v, () => { keep(); 학카드(); }); 학카드();
   one('군별', () => F.병역.군별, v => F.병역.군별 = v);
   ['언어', '특기'].forEach(k => { const box = $('#p' + k); if (box) box.querySelectorAll('button').forEach(x => x.onclick = () => {
     const v = x.dataset.v, i = F[k].indexOf(v); i >= 0 ? F[k].splice(i, 1) : F[k].push(v); x.classList.toggle('on', i < 0); }); });
   if ($('#사진')) $('#사진').onchange = e => { const f = e.target.files[0]; if (!f) return;
-    const img = 사진중 = new Image(), 끝 = 글 => { 사진중 = null; photoUI(글); $('#err').textContent = ''; $('#사진').classList.remove('bad'); progress(); };
+    const img = 사진중 = new Image(), 끝 = 글 => { 사진중 = null; photoUI(글); if (쪽번호($('#사진')) === F.쪽) $('#err').textContent = ''; $('#사진').classList.remove('bad'); progress(); };
     const 실패 = () => { e.target.value = ''; 끝('사진을 열 수 없어요. JPG · PNG로 골라 주세요.' + (F.사진 ? ' 전에 고른 사진은 그대로 있어요.' : '')); };
     photoUI('사진을 준비하고 있어요…');
     img.onload = () => {
@@ -651,32 +747,35 @@ function step3() {
     const d = i.value.replace(/^\D*82\D*0?\D*/, '0').replace(/\D/g, '').slice(0, 13);
     i.value = d.replace(d.length === 10 && !/^010/.test(d) ? /^(\d{3})(\d{3})(\d{4})$/ : /^(\d{3})(\d{1,4})?(\d{1,4})?$/, (_, a, b2, c) => [a, b2, c].filter(Boolean).join('-'));
     if (!끝) { let p = 0, n = 0; while (n < 앞 && p < i.value.length) if (/\d/.test(i.value[p++])) n++; if (e.inputType === 'deleteContentForward' && i.value[p] === '-') p++; i.setSelectionRange(p, p); } };
-  foot(submit, '지원하기', () => { keep(); F.바로 ? step1() : step2(); });
   bindProgress();
+  if (새로) for (let i = 1; i <= Math.min(F.쪽 || 0, 쪽들.length - 1); i++) history.pushState(Object.assign({}, history.state, { 쪽:i }), '');
+  쪽보기(F.쪽 || 0);
 }
 let 사진중 = null;
 function photoUI(글) {
   const el = $('#사진안내'); if (!el) return;
   el.innerHTML = (글 ? esc(글) : '') + (사진중 ? '' : F.사진 ? `<div class="ph"><img src="${F.사진.data}" alt="첨부한 사진"><button type="button" id="사진지움">사진 지우기</button></div>`
-    : F.사진다시 ? '<b style="color:#C2410C">사진은 임시 저장되지 않아요. 넣으려면 다시 골라 주세요</b>' : '');
+    : F.사진다시 ? '<b style="color:#C2410C">사진은 임시 저장되지 않아요. 다시 골라 주세요</b>' : '');
   if ($('#사진지움')) $('#사진지움').onclick = () => { F.사진 = null; F.사진다시 = false; $('#사진').value = ''; photoUI(); $('#사진').focus();
     keep(); if (hasInput()) saveDraft(); else { dropDraft(); 저장함 = false; } };
 }
 
 function need() {
-  const out = []; let sec = -1;
-  Q(brand().이름).forEach((q, i) => {
-    if (q.sec) { sec = i; return; }
-    if (q.k && q.req) out.push({ sec, 빔: !String(F[q.k] || '').trim(), 칸: (q.pick ? '#p' : '#') + q.k, 말: q.t.replace(/\s*\(.*$/, '') + (q.pick || q.type === 'date' ? ' 항목을 골라 주세요.' : ' 항목을 입력해 주세요.') });
-    if (q.mod === '사진' && q.req) out.push({ sec, 빔: !F.사진, 칸:'#사진', 말:'이력서 사진을 골라 주세요.' });
-    if (q.mod === '학력' && q.req) out.push({ sec, 빔: !F.학력표.some(e => String(e.학교명 || '').trim()), 칸:'#학_학교명0', 말:'학교명을 한 곳 이상 입력해 주세요.' });
-    if (q.mod === '경력' && q.req) out.push({ sec, 빔: !F.무경력 && !F.경력표.some(c => String(c.회사 || '').trim()), 칸:'#w경력', 말:'경력 사항을 입력하거나 "경력이 없어요"를 골라 주세요.' });
+  const out = []; const 첫 = 쪽목록()[0];
+  { const b = brand(); if (b.매장.length) out.push({ 쪽:첫, 빔: !b.매장.some(m => String(m.매장코드) === F.매장코드), 칸:'#매장바꿈', 말:'지원하는 매장을 골라 주세요.' }); }
+  Q(brand().이름).forEach(q => { const 쪽 = q.쪽; if (q.sec) return;
+    if (q.k && q.req && !(q.k === '이전직장' && F.무경력) && !(q.k === '포트폴리오' && F.링크없음)) out.push({ 쪽, 빔: !String(F[q.k] || '').trim(), 칸: (q.pick ? '#p' : '#') + q.k, 말: q.k === '포트폴리오' ? "링크를 입력하거나 '링크가 없어요'를 골라 주세요." : q.t.replace(/\s*\(.*$/, '') + (q.pick || q.type === 'date' ? ' 항목을 골라 주세요.' : ' 항목을 입력해 주세요.') });
+    if (q.mod === '사진' && q.req) out.push({ 쪽, 빔: !F.사진, 칸:'#사진', 말:'이력서 사진을 골라 주세요.' });
+    if (q.mod === '학력' && q.req) out.push({ 쪽, 빔: !F.학력표.some(e => (!F.최종 || e.구분 === F.최종) && String(e.학교명 || '').trim()), 칸: F.최종 ? '#학_학교명' + F.학력표.findIndex(e => e.구분 === F.최종) : '#p최종', 말: F.최종 ? '학교명을 입력해 주세요.' : '최종 학력을 골라 주세요.' });
+    if (q.mod === '경력' && q.req) out.push({ 쪽, 빔: !F.무경력 && !F.경력표.some(c => String(c.회사 || '').trim()), 칸: 경력있음() ? '#경_회사0' : '#w경력 .pick', 말: 경력있음() ? '일한 곳의 이름을 입력해 주세요.' : '일해 본 경험이 있는지 골라 주세요.' });
   });
-  out.push({ sec:'agree', 빔:!F.동의, 칸:'#동의', 말:'개인정보 수집 · 이용에 동의해 주세요.' }, { sec:'agree', 빔:!F.동의3, 칸:'#동의3', 말:'개인정보 제3자 제공에 동의해 주세요.' });
+  out.push({ 쪽:3, 빔:!F.동의, 칸:'#동의', 말:'개인정보 수집 · 이용에 동의해 주세요.' }, { 쪽:3, 빔:!F.동의3, 칸:'#동의3', 말:'개인정보 제3자 제공에 동의해 주세요.' });
   return out;
 }
 
 function err(m, el) {
+  if (el && el.closest('.part') && 쪽번호(el) !== F.쪽) return 쪽가기(쪽번호(el), () => err(m, el));
+  if (el && el.closest('details')) el.closest('details').open = true;
   $('#err').textContent = m; $('#fleft').innerHTML = `<b>${esc(m)}</b>`;
   document.querySelectorAll('#view .bad').forEach(x => x.classList.remove('bad'));
   if (!el) return;
@@ -684,18 +783,16 @@ function err(m, el) {
   el.classList.add('bad'); el.style.scrollMarginTop = '140px'; el.scrollIntoView({ block: el.offsetHeight > innerHeight / 2 ? 'start' : 'center', behavior:'smooth' });
   const 초점 = /INPUT|TEXTAREA|SELECT/.test(el.tagName) ? el : el.querySelector('input,button'); if (초점) 초점.focus({ preventScroll:true });
 }
-function 빈칸으로() { keep(); const x = need().find(x => x.빔); if (x) err(x.말, $(x.칸)); return !!x; }
 function progress() {
   if (curStep !== 'step3' || !$('#tocl')) return;
   keep(); saveDraft();
-  const n = need(), 남 = n.filter(x => x.빔).length, qs = Q(brand().이름);
-  const secs = qs.map((q, i) => q.sec ? [i, q.sec] : null).filter(Boolean).concat([['agree', (qs.filter(q => q.sec).length + 1) + '. 동의']]);
-  $('#tocl').innerHTML = secs.map(([i, t]) => { const mine = n.filter(x => x.sec === i), ok = mine.length && !mine.some(x => x.빔);
-    return `<a href="#" class="${ok ? 'done' : ''}" data-s="${i}"><i>${ok ? '✓' : String(t).split('.')[0]}</i>${esc(String(t).replace(/^\d+\.\s*/, ''))}</a>`; }).join('');
-  $('#tocl').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); const el = a.dataset.s === 'agree' ? $('#qagree') : $('#qs' + a.dataset.s); if (el) el.scrollIntoView({ behavior:'smooth' }); });
+  const n = need(), 쪽들 = 쪽목록(), 끝 = F.쪽 === 쪽들.length - 1, 남 = n.filter(x => x.빔 && (끝 || x.쪽 === 쪽들[F.쪽])).length;
+  $('#tocl').innerHTML = 쪽들.map((p, i) => { const ok = i !== F.쪽 && (i < F.쪽 || n.some(x => x.쪽 === p)) && !n.some(x => x.쪽 === p && x.빔);
+    return `<a href="#" class="${ok ? 'done' : ''}${i === F.쪽 ? ' now' : ''}"${i === F.쪽 ? ' aria-current="step"' : ''} data-i="${i}"><i>${ok ? '✓' : i + 1}</i>${단계들[p][0]}</a>`; }).join('');
+  $('#tocl').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); const i = +a.dataset.i; for (let k = F.쪽; k < i; k++) if (!검사(k)) return; if (i !== F.쪽) 쪽가기(i); });
   const msg = 남 ? `필수 <b>${남}개</b> 남았어요` : '필수 칸을 다 썼어요 ✓';
-  $('#tleft').innerHTML = msg + `<br><span>${남 ? '[지원하기]를 누르면 빠진 칸으로 바로 가요' : '아래 [지원하기]를 눌러 주세요'}</span>`;
-  { const b = brand(), m = b.매장.find(x => String(x.매장코드) === F.매장코드); $('#mstep').innerHTML = `<strong>${esc(m ? m.매장 : b.이름 + ' · 매장 상관없음')}</strong>${남 ? `<button type="button" id="mgo">${msg} ›</button>` : `<span>${msg}</span>`}`; if ($('#mgo')) $('#mgo').onclick = 빈칸으로; }
+  $('#tleft').innerHTML = msg + `<br><span>아래 [${끝 ? '지원하기' : '다음'}]를 ${남 ? '누르면 빠진 칸으로 가요' : '눌러 주세요'}</span>`;
+  $('#mstep').innerHTML = `<strong>${F.쪽 + 1} / ${쪽들.length} · ${단계들[쪽들[F.쪽]][0]}</strong>${남 ? `<button type="button" id="mgo">${msg} ›</button>` : `<span>${msg}</span>`}`; if ($('#mgo')) $('#mgo').onclick = () => 검사(끝 ? null : F.쪽);
   document.querySelectorAll('.pick button').forEach(x => x.setAttribute('aria-pressed', x.classList.contains('on')));
   if (!$('#err').textContent) $('#fleft').innerHTML = `<span class="dup">${msg}</span>`;
 }
@@ -703,25 +800,31 @@ function bindProgress() {
   let t; const later = () => { clearTimeout(t); t = setTimeout(progress, 150); };
   $('#view').oninput = e => { const n = e.target.nextElementSibling; if (n && n.className === 'cnt') n.textContent = `${e.target.value.length} / ${e.target.maxLength}자`; e.target.classList.remove('bad'); const b = e.target.closest('.bad'); if (b) b.classList.remove('bad'); $('#err').textContent = ''; later(); };
   $('#view').onclick = e => { const p = e.target.closest('.pick button') && e.target.closest('.pick'); if (p && p.classList.contains('bad')) { p.classList.remove('bad'); $('#err').textContent = ''; } later(); };
-  progress();
 }
 
 let DRAFT = null;
 let 저장함 = false;
 const DKEY = 'apply_draft' + new URLSearchParams(location.search).getAll('brands').join('|') + (/[?&]phone/.test(location.search) ? '_phone' : '');
 function saveDraft() { if (!저장함 && !hasInput()) return; 저장함 = true; try { sessionStorage.setItem(DKEY, JSON.stringify(Object.assign({}, F, { 사진:null, 사진다시: !!(F.사진 || F.사진다시), 완료:false }))); } catch (e) {} }
-function loadDraft() { try { const d = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); DRAFT = d && BRANDS.some(b => b.이름 === d.브랜드) ? d : null; if (DRAFT && DRAFT.매장코드 && !BRANDS.find(b => b.이름 === d.브랜드).매장.some(m => String(m.매장코드) === String(d.매장코드))) DRAFT.매장코드 = '';    } catch (e) { DRAFT = null; } }
+function loadDraft() { try { const d = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); DRAFT = d && BRANDS.some(b => b.이름 === d.브랜드) ? d : null; if (DRAFT && DRAFT.매장코드 && !BRANDS.find(b => b.이름 === d.브랜드).매장.some(m => String(m.매장코드) === String(d.매장코드))) Object.assign(DRAFT, { 매장코드:'', 쪽:0 });    } catch (e) { DRAFT = null; } }
 function dropDraft() { try { sessionStorage.removeItem(DKEY); } catch (e) {} DRAFT = null; }
 function draftBanner() {
   if (!DRAFT) return '';
   const b = BRANDS.find(x => x.이름 === DRAFT.브랜드), m = b && b.매장.find(x => String(x.매장코드) === DRAFT.매장코드);
-  return `<div class="draft"><b>쓰던 지원서가 있어요 · ${esc(m ? m.매장 : DRAFT.브랜드)}<small>다른 지원서를 새로 쓰면 이 내용은 지워져요</small></b><button class="pri" onclick="resumeDraft()">이어 쓰기</button><button onclick="dropDraft();curStep==='home'?step0():step1()">지우기</button></div>`;
+  return `<div class="draft"><b>쓰던 지원서가 있어요 · ${esc(m ? m.매장 : DRAFT.브랜드)}<small>${DRAFT.사진다시 ? '사진은 다시 골라야 해요. ' : ''}다른 지원서를 새로 쓰면 이 내용은 지워져요</small></b><button class="pri" onclick="resumeDraft()">이어 쓰기</button><button onclick="dropDraft();curStep==='home'?step0():step1()">지우기</button></div>`;
 }
-function resumeDraft() { Object.assign(F, DRAFT, { 완료:false }); DRAFT = null; QALL('').forEach(q => { if (q.k && !Q('').some(x => x.k === q.k)) F[q.k] = ''; }); step3(); }
+function resumeDraft() { Object.assign(F, DRAFT, { 완료:false }); DRAFT = null; QALL('').forEach(q => { if (q.k && !Q('').some(x => x.k === q.k)) F[q.k] = ''; });
+  const 처음 = JSON.parse(F0), 끔 = m => !Q('').some(q => q.mod === m);
+  if (끔('학력')) Object.assign(F, { 학력표:처음.학력표, 최종:'' }); if (끔('경력')) Object.assign(F, { 경력표:[{}], 무경력:false, 경력있음:false }); if (끔('병역')) F.병역 = 처음.병역; if (끔('사진')) Object.assign(F, { 사진:null, 사진다시:false }); if (끔('어학특기')) Object.assign(F, { 언어:[], 특기:[] });
+  step3(); }
 
+const 경력있음 = () => !F.무경력 && (F.경력있음 || F.경력표.some(씀));
+const 이전직장칸 = () => { const x = $('#w이전직장'); if (x) { (x.closest('.more') || x).hidden = !!F.무경력; if (F.무경력) x.querySelectorAll('.bad').forEach(y => y.classList.remove('bad')); } };
+function carPick(v) { keepCar(); F.무경력 = !v; F.경력있음 = v; 이전직장칸(); $('#err').textContent = ''; $('#w경력').innerHTML = carHtml(); $('#w경력').querySelectorAll('.pick button')[+v].focus(); }
 function carHtml() {
-  return `<label class="chk" style="margin-top:0"><input type="checkbox" id="무경력" ${F.무경력 ? 'checked' : ''} onchange="keepCar();F.무경력=this.checked;$('#w경력').innerHTML=carHtml();$('#무경력').focus()">경력이 없어요</label>`
-    + (F.무경력 ? '' : F.경력표.map((c, i) => `<div class="trow"><b>경력 ${i + 1}${F.경력표.length > 1 ? ` <button type="button" class="del" onclick="carDel(${i})">지우기</button>` : ''}</b>
+  const 있음 = 경력있음();
+  return `<div class="pick" role="group" aria-label="일해 본 경험">${[['처음이에요', false], ['경험이 있어요', true]].map(([t, v]) => `<button type="button" class="${v ? 있음 ? 'on' : '' : F.무경력 ? 'on' : ''}" aria-pressed="${v ? 있음 : !!F.무경력}" onclick="carPick(${v})">${t}</button>`).join('')}</div>`
+    + (!있음 ? '' : F.경력표.map((c, i) => `<div class="trow"><b>경력 ${i + 1}${F.경력표.length > 1 ? ` <button type="button" class="del" onclick="carDel(${i})">지우기</button>` : ''}</b>
       <input id="경_회사${i}" maxlength="100" placeholder="회사명 · 브랜드 (예: OO 판교점)" value="${esc(c.회사 || '')}">
       <div class="per"><span>근무 기간 · 지금도 다니면 끝은 비워 두세요</span><input type="month" placeholder="2023-03" id="경_시작${i}" value="${ym(c.기간, 0)}" aria-label="근무 시작 (년 · 월)"><em>~</em><input type="month" placeholder="2024-08" id="경_끝${i}" value="${ym(c.기간, 1)}" aria-label="근무 끝 (년 · 월, 재직 중이면 비워 두세요)"></div>
       <input id="경_업무${i}" maxlength="100" placeholder="담당 업무 (예: 판매 · 고객응대 · 재고 관리)" value="${esc(c.업무 || '')}">
@@ -738,11 +841,11 @@ function carAdd() { keepCar(); F.경력표.push({}); $('#w경력').innerHTML = c
 function carDel(i) { $('#err').textContent = ''; keepCar(); F.경력표.splice(i, 1); $('#w경력').innerHTML = carHtml(); $('#경_회사' + Math.min(i, F.경력표.length - 1)).focus(); }
 function keep() {
   if ($('#학_학교명0')) F.학력표.forEach((e, i) => ['학교명', '기간', '수학'].concat(i ? ['전공'] : []).forEach(k => e[k] = $('#학_' + k + i).value));
-  keepCar(); if ($('#무경력')) F.무경력 = $('#무경력').checked;
+  keepCar();
   Q('').filter(q => q.k && !q.pick).forEach(q => F[q.k] = $('#' + q.k).value);
   if ($('#병역_병과'))
   ['병과', '계급', '기간', '면제사유'].forEach(k => F.병역[k] = $('#병역_' + k).value);
-  F.동의 = $('#동의').checked; F.동의3 = $('#동의3').checked; F.인재풀 = $('#인재풀').checked;
+  F.동의 = $('#동의').checked; F.동의3 = $('#동의3').checked; F.인재풀 = $('#인재풀').checked; F.링크없음 = !!($('#링크없음') || {}).checked;
 }
 
 let 확인닫기 = null;
@@ -750,7 +853,7 @@ function askSend(b, m) {
   return new Promise(ok => {
     const d = document.createElement('dialog'); d.id = 'sendq'; d.setAttribute('aria-labelledby', 'sendT'); d.className = 'modal-bg';
     d.innerHTML = `<div class="modal"><b id="sendT">이대로 지원할까요?</b>
-      <dl><dt>지원하는 곳</dt><dd>${esc(m ? m.매장 : [b.이름, '매장 상관없음', [F.시도, F.구군].filter(Boolean).join(' ')].filter(Boolean).join(' · '))}</dd><dt>이름</dt><dd>${esc(F.이름)}</dd><dt>휴대폰</dt><dd class="tel">${esc(F.연락처)}</dd>${[['근무 형태', F.근무형태], ['시작 가능일', F.근무시작일]].map(([k, v]) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '').join('')}</dl>
+      <dl><dt>지원하는 곳</dt><dd>${esc(m ? m.매장 : [b.이름, 매장말(b), [F.시도, F.구군].filter(Boolean).join(' ')].filter(Boolean).join(' · '))}</dd><dt>이름</dt><dd>${esc(F.이름)}</dd><dt>휴대폰</dt><dd class="tel">${esc(F.연락처)}</dd>${[['근무 형태', F.근무형태], ['시작 가능일', F.근무시작일]].map(([k, v]) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '').join('')}</dl>
       <p>적어 주신 휴대폰으로 연락드려요. 번호가 맞는지 확인해 주세요.</p>
       <div><button id="sqGo" class="pri">지원하기</button><button id="sqNo">고치기</button></div></div>`;
     document.body.append(d); d.showModal();
@@ -764,25 +867,16 @@ async function submit() {
   if (확인닫기) return;
   keep();
   if (사진중) return err('사진을 준비하고 있어요. 잠시 뒤 다시 눌러 주세요.', $('#사진'));
-  if (빈칸으로()) return;
-  if (!/^(010\d{8}|01[16-9]\d{7,8})$/.test(F.연락처.replace(/\D/g, ''))) return err('휴대폰 번호의 자릿수를 확인해 주세요. 010 번호는 11자리예요.', $('#연락처'));
-  if (String(F.이메일 || '').trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.이메일.trim())) return err('이메일 주소를 확인해 주세요. 예: name@naver.com', $('#이메일'));
-  if (String(F.포트폴리오 || '').trim() && !/^[a-z]+:/i.test(F.포트폴리오.trim())) F.포트폴리오 = $('#포트폴리오').value = 'https://' + F.포트폴리오.trim();
-  if (String(F.포트폴리오 || '').trim() && !/^https?:\/\/\S+$/.test(F.포트폴리오.trim())) return err('포트폴리오 링크를 확인해 주세요.', $('#포트폴리오'));
-  { const 오늘 = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
-    if (F.생년월일 > 오늘) return err('생년월일을 확인해 주세요. 오늘보다 뒤의 날짜예요.', $('#생년월일'));
-    if (!F.무경력) for (let i = 0; i < F.경력표.length; i++) { const 시 = $('#경_시작' + i), 끝 = $('#경_끝' + i); if (!시) break;
-      if (끝.value && !시.value) return err('근무를 시작한 달도 골라 주세요.', 시); if (ym(F.경력표[i].기간, 1) && ym(F.경력표[i].기간, 1) < ym(F.경력표[i].기간, 0)) return err('근무 기간의 끝이 시작보다 빨라요.', 끝); }
-    for (const k of ['면접가능일', '근무시작일']) if ($('#' + k) && F[k] && String(F[k]) < 오늘) return err('지난 날짜예요. 오늘 이후로 골라 주세요.', $('#' + k)); }
+  if (!검사()) return;
   const b = brand(), m = b.매장.find(x => String(x.매장코드) === F.매장코드);
   $('#err').textContent = ''; progress();
   if (!await askSend(b, m)) return;
   $('#next').disabled = true; $('#next').textContent = '보내는 중…'; const 매장칸 = $('#매장바꿈') || {}; 매장칸.disabled = true;
-  const 답 = {}, 추가답변 = {}; Q('').filter(q => q.k).forEach(q => { const v = String(F[q.k] || '').trim(); q.id ? 추가답변[q.id] = v : 답[q.k] = v; });
+  const 답 = {}, 추가답변 = {}; Q('').filter(q => q.k).forEach(q => { const v = q.k === '이전직장' && F.무경력 ? '' : String(F[q.k] || '').trim(); q.id ? 추가답변[q.id] = v : 답[q.k] = v; });
   const r = await call(Object.assign(답, { action:'지원접수', 브랜드:F.브랜드, 매장코드:F.매장코드, 시도: m ? m.시도 : F.시도, 구군: m ? m.구군 : F.구군,
     개인정보동의:'Y', 제3자동의:'Y', 가능언어:F.언어, 특기:F.특기, 인재풀동의: F.인재풀 ? 'Y' : '',
     병역: F.성별 === '남성' ? F.병역 : {}, 사진:F.사진,
-    추가답변, 학력표:F.학력표, 경력표: F.무경력 ? [] : F.경력표, 무경력: F.무경력 ? 'Y' : '', 웹사이트:$('#웹사이트').value }))
+    추가답변, 학력표:F.학력표, 경력표: F.무경력 ? [] : F.경력표.filter(씀), 무경력: F.무경력 ? 'Y' : '', 웹사이트:$('#웹사이트').value }))
     .catch(() => ({ error:'인터넷 연결을 확인하고 다시 시도해 주세요.' }));
   if (!r || !r.success) { 매장칸.disabled = false; $('#next').disabled = false; $('#next').textContent = '지원하기'; return err(r && r.error || '접수하지 못했어요. 다시 시도해 주세요.'); }
   done(r.접수번호, m);
